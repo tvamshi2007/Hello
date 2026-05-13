@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Django Full Stack Course</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(90deg, #2c3e50, #34495e, #2c3e50);
+        background-size: 200% 200%;
+        animation: slideGradient 8s ease infinite;
+        color: #ecf0f1;
+        line-height: 1.7;
+        min-height: 100vh;
+      }
+
+      @keyframes slideGradient {
+        0% {
+          background-position: 0% center;
+        }
+        50% {
+          background-position: 100% center;
+        }
+        100% {
+          background-position: 0% center;
+        }
+      }
+
+      header {
+        background: rgba(44, 62, 80, 0.85);
+        color: white;
+        padding: 30px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(8px);
+      }
+
+      header h1 {
+        font-size: 40px;
+      }
+
+      header p {
+        margin-top: 10px;
+        color: #d1d5db;
+      }
+
+      nav {
+        background: linear-gradient(90deg, #2c3e50, #34495e, #2c3e50);
+        padding: 15px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      }
+
+      nav ul {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 40px;
+        list-style: none;
+        justify-content: center;
+        align-items: center;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+
+      nav li {
+        display: inline-flex;
+      }
+
+      nav a {
+        color: #ecf0f1;
+        text-decoration: none;
+        font-weight: bold;
+        padding: 8px 14px;
+        transition:
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      nav a:hover {
+        color: #a5b4fc;
+        transform: translateY(-1px);
+      }
+
+      .container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        padding: 20px;
+      }
+
+      .section {
+        background: rgba(255, 255, 255, 0.08);
+        margin-bottom: 20px;
+        padding: 25px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+        backdrop-filter: blur(8px);
+      }
+
+      .section h2 {
+        color: #ffffff;
+        margin-bottom: 15px;
+      }
+
+      .section h3 {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        color: #c7d2fe;
+      }
+
+      pre {
+        background: rgba(15, 23, 42, 0.95);
+        color: #7dd3fc;
+        padding: 15px;
+        overflow-x: auto;
+        border-radius: 12px;
+        margin-top: 10px;
+        border: 1px solid rgba(96, 165, 250, 0.25);
+      }
+
+      code {
+        font-family: Consolas, monospace;
+      }
+
+      ul {
+        margin-left: 20px;
+        color: #e2e8f0;
+      }
+
+      button {
+        padding: 12px 20px;
+        border: none;
+        background: linear-gradient(45deg, #3498db, #2980b9);
+        color: white;
+        border-radius: 50px;
+        cursor: pointer;
+        margin-top: 10px;
+        box-shadow: 0 6px 18px rgba(52, 152, 219, 0.35);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(45deg, #2980b9, #21618c);
+        box-shadow: 0 8px 22px rgba(33, 97, 140, 0.5);
+      }
+
+      a {
+        color: #ecf0f1;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      a:hover {
+        color: #a5b4fc;
+      }
+
+      footer {
+        background: rgba(15, 23, 42, 0.95);
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 28px;
+        }
+
+        nav ul {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Django Full Stack</h1>
+      <p>HTML + CSS + JavaScript + Django</p>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#intro">Introduction</a></li>
+        <li><a href="#install">Installation</a></li>
+        <li><a href="#html">HTML</a></li>
+        <li><a href="#css">CSS</a></li>
+        <li><a href="#js">JavaScript</a></li>
+        <li><a href="#django">Django</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#Full Notes">Full Notes</a></li>
+      </ul>
+    </nav>
+    </div>
+
+    <div class="container">
+      <section class="section" id="intro">
+        <h2>1. Introduction to Django</h2>
+        <p>
+          Django is a powerful Python web framework used to build secure and
+          scalable web applications.
+        </p>
+
+        <h3>Features</h3>
+        <ul>
+          <li>Fast Development</li>
+          <li>Secure</li>
+          <li>Scalable</li>
+          <li>Built-in Admin Panel</li>
+        </ul>
+      </section>
+
+      <section class="section" id="install">
+        <h2>2. Installation</h2>
+
+        <h3>Install Django</h3>
+        <pre><code>pip install django</code></pre>
+
+        <h3>Create Project</h3>
+        <pre><code>django-admin startproject myproject</code></pre>
+
+        <h3>Run Server</h3>
+        <pre><code>python manage.py runserver</code></pre>
+      </section>
+
+      <section class="section" id="html">
+        <h2>3. HTML Basics</h2>
+
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Django&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Welcome to Django&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </section>
+
+      <section class="section" id="css">
+        <h2>4. CSS Basics</h2>
+
+        <pre><code>body {
+    background: #f4f4f4;
+    font-family: Arial;
+}
+
+h1 {
+    color: blue;
+}</code></pre>
+      </section>
+
+      <section class="section" id="js">
+        <h2>5. JavaScript Basics</h2>
+
+        <pre><code>console.log("JavaScript Connected")
+
+alert("Welcome to Django")</code></pre>
+
+        <button onclick="showMessage()">Click Me</button>
+      </section>
+
+      <section class="section" id="django">
+        <h2>6. Django Views</h2>
+
+        <pre><code>from django.shortcuts import render
+
+
+def home(request):
+    return render(request, 'home.html')</code></pre>
+
+        <h3>Django URL</h3>
+
+        <pre><code>from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home),
+]</code></pre>
+      </section>
+
+      <section class="section">
+        <h2>7. Django Models</h2>
+
+        <pre><code>from django.db import models
+
+class Student(models.Model):
+    name = models.CharField(max_length=100)
+    age = models.IntegerField()</code></pre>
+      </section>
+
+      <section class="section">
+        <h2>8. Migrations</h2>
+
+        <pre><code>python manage.py makemigrations
+python manage.py migrate</code></pre>
+      </section>
+
+      <section class="section">
+        <h2>9. Django Admin</h2>
+
+        <pre><code>python manage.py createsuperuser</code></pre>
+      </section>
+
+      <section class="section">
+        <h2>10. CRUD Operations</h2>
+
+        <h3>Create</h3>
+        <pre><code>Student.objects.create(name='John', age=20)</code></pre>
+
+        <h3>Read</h3>
+        <pre><code>Student.objects.all()</code></pre>
+
+        <h3>Update</h3>
+        <pre><code>student.name = 'Updated'
+student.save()</code></pre>
+
+        <h3>Delete</h3>
+        <pre><code>student.delete()</code></pre>
+      </section>
+
+      <section class="section">
+        <h2>11. Django REST API</h2>
+
+        <pre><code>pip install djangorestframework</code></pre>
+
+        <pre><code>from rest_framework.response import Response
+
+return Response({'message':'API Working'})</code></pre>
+      </section>
+
+      <section class="section" id="projects">
+        <h2>12. Final Projects</h2>
+
+        <ul>
+          <li>Blog Website</li>
+          <li>Portfolio Website</li>
+          <li>E-commerce App</li>
+          <li>Chat Application</li>
+          <li>Student Management System</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>13. Important Commands</h2>
+
+        <pre><code>django-admin startproject projectname
+python manage.py startapp appname
+python manage.py runserver
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser</code></pre>
+      </section>
+    </div>
+        <div class="container">
+        <section class="section" id="Full Notes">
+            <a href="django.pdf">Full Notes</a>
+            <button onclick="window.open('django.pdf', '_blank')">Download Full Notes</button>
+
+        </section>
+
+    <footer>
+      <p>Complete Django Full Stack Course</p>
+    </footer>
+
+    <script>
+      console.log("Django Full Stack Course Loaded");
+
+      function showMessage() {
+        alert("Welcome to Django Full Stack Course");
+      }
+
+      const sections = document.querySelectorAll(".section");
+
+      window.addEventListener("scroll", () => {
+        sections.forEach((section) => {
+          const position = section.getBoundingClientRect().top;
+
+          if (position < window.innerHeight - 100) {
+            section.style.transform = "translateY(0px)";
+            section.style.opacity = "1";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
